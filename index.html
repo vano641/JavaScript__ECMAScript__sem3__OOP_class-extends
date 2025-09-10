@@ -6,49 +6,24 @@
     <title>Document</title>
 </head>
 <body>
-    <!-- Задание 1 (тайминг 20 минут)
-Напишите функцию getPrototypeChain(obj), которая будет
-возвращать цепочку прототипов для заданного объекта
-obj. Функция должна вернуть массив прототипов, начиная
-от самого объекта и заканчивая глобальным объектом
-Object.prototype. -->
+    <!-- Задание 2 (20минут)
+Напишите конструктор объекта Person, который принимает два аргумента:
+name (строка) и age (число). Конструктор должен создавать объект с
+указанными свойствами name и age и методом introduce(), который
+выводит в консоль строку вида "Меня зовут [name] и мне [age] лет.".
+// Пример:
+const person1 = new Person("John", 25);
+person1.introduce(); // Вывод: Меня зовут John и мне 25 лет. -->
 <script>
-// 1. Создадим объекты
-    const RobotCleaner1 = {
-        model: 'T800',
-        power: 200,
-        batterySize: 5600,
-
-        startClean() {
-            console.log('T800 start cleaning');
-        }
+    function Person(name, age) {
+        this.name = name;
+        this.age = age;
+        this.introduce = function name(params) {
+            console.log(`Меня зовут ${this.name} и мне ${this.age} лет.`)                
+        };
     }
-
-    const RobotCleaner2 = {
-        model: 'T1000',
-        power: 500,
-        batterySize: 7000,
-        workTime: 60,
-    }
-
-// 2. Устанавливаем связь между объектами
-    Object.setPrototypeOf(RobotCleaner2, RobotCleaner1);
-
-// 3. Создадим функцию, которая вернет цепочку прототипов
-    function getPrototypeChain(obj) {
-        const result = []; // на выходе массив
-
-        let currentObj = obj;
-        while (currentObj !== null) {
-            result.push(currentObj);
-            currentObj = Object.getPrototypeOf(currentObj);
-        }
-        return result;
-    }
-
-// 4. Запускаем
-    const prototypeChain = getPrototypeChain(RobotCleaner2);
-    console.log(prototypeChain);
+    const person1 = new Person("John", 25);
+    person1.introduce();
 
 </script>
 </body>
