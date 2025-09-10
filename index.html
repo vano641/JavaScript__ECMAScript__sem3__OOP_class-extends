@@ -6,47 +6,60 @@
     <title>Document</title>
 </head>
 <body>
-    <!-- Задание 4 (Class 30 минут)
-Создайте класс Animal, который будет представлять животное. У
-класса Animal должны быть следующие свойства и методы:
-● Свойство name (строка) - имя животного.
-● Метод speak() - выводит в консоль звук, издаваемый животным.
-Создайте подкласс Dog, который наследует класс Animal. Для
-подкласса Dog добавьте дополнительное свойство и метод:
-● Свойство breed (строка) - порода собаки.
-● Метод fetch() - выводит в консоль сообщение "Собака [name]
-принесла мяч.". -->
+    <!-- Задание 5
+    Создайте класс Product(товар) со свойствами:
+        - name(строка) - название товара
+        - price(число) - цена за 1 единицу
+    Создайте класс ShoppingCart(корзина), конструктор этого класса должен принимать 2 параметра
+        - customerName(строка) - имя покупателя
+        - initialTotalCost(число) - Начальная общая стоимость заказа (0, если корзина пуста)
+
+    У класса ShoppingCart должен быть метод addItem(product, quantity), который добавляет товар в корзину.
+    Метод должен принимать 2 параметра:
+        - product (объект класса Product)
+        - quantity(число, по умолчанию 1), если quantity не указано, то считается, что добавляется 1 единица
+    У класса ShoppingCart должен быть метод getCurrentTotalCost(), который возвращает текущую общую стоимость заказа
+    У класса ShoppingCart должен быть метод checkout(), который оформляет заказ и выводит сообщение с общей стоимостью заказа и благодарностью за покупку
+    Формат вывода: "Заказ оформлен для ${имя покупателя}. Общая стомость заказа ${общая стоимость}. Спасибо за покупку" -->
 <script>
-    class Animal {
-        constructor(name) {
+    class Product {
+        constructor(name, price) {
             this.name = name;
-        }
-
-        speak() {
-            console.log(`${this.name} издает звук`);
+            this.price = price;
         }
     }
 
-    class Dog extends Animal {
-        constructor(name, breed) {
-            super(name);
-            this.breed = breed;
+    class ShoppingCart {
+        constructor(customerName, initialTotalCost) {
+            this.customerName = customerName;
+            this.TotalCost = initialTotalCost;
+            this.items = []; // для товаров в корзине
+        }
+        
+        addItem(product, quantity = 1) {
+            this.TotalCost += product.price * quantity;
+            this.items.push({product, quantity});
         }
 
-        fetch() {
-            console.log(`Собака ${this.name} принесла мяч`);
+        getCurrentTotalCost() {
+            return this.TotalCost;
+        }
+
+        checkout() {
+            console.log(`Заказ оформлен для ${this.customerName}. Общая стомость заказа ${this.TotalCost}. Спасибо за покупку.`);
         }
     }
 
-    const animal1 = new Animal("Животное");
-    animal1.speak(); // Вывод: Животное издает звук.
-
-    const dog1 = new Dog("Бобик", "Дворняжка");
-    dog1.speak(); // Вывод: Животное Бобик издает звук.
+    const product1 = new Product('Футболка', 1000);
+    const product2 = new Product('Джинсы', 2000);
     
-    console.log(dog1.breed); // Вывод: Дворняжка
-    dog1.fetch(); // Вывод: Собака Бобик принесла мяч.
+    const cart = new ShoppingCart('Иван', 0);
 
+    cart.addItem(product1, 2);
+    cart.addItem(product2);
+
+    console.log(`Общая стоимость в Корзине: ${cart.getCurrentTotalCost()}`);
+    cart.checkout();
 </script>
 </body>
 </html>
